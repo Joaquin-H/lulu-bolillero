@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lluvia de ideas Lulu ❤</title>
+    <meta
+      name="description"
+      content="Herramienta tipo bolillero para combinar categorias academicas ACT/CBS y redactar ideas propias de TIF."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero card">
+      <div class="hero-headline">
+        <h1>Lluvia de ideas Lulu ❤</h1>
+        <p class="quick-text" aria-label="Guía rápida">Idea ❤ - Escribir - Guardar</p>
+      </div>
+      <p class="hero-text">Tira combinaciones y redacta tu idea propia. Sin temas resueltos.</p>
+    </header>
+
+    <main class="layout" aria-live="polite">
+      <section class="card categories" aria-labelledby="categorias-titulo">
+        <div class="section-head">
+          <h2 id="categorias-titulo">Categorias del bolillero</h2>
+        </div>
+        <p class="muted">Selecciona las categorias que quieres incluir en la tirada.</p>
+        <div id="categoriesGrid" class="categories-grid"></div>
+      </section>
+
+      <section class="card result" aria-labelledby="resultado-titulo">
+        <h2 id="resultado-titulo">Tirada actual</h2>
+        <p class="muted emphasis">Usa la combinacion como disparador, no como respuesta final.</p>
+
+        <div id="resultChips" class="chips" aria-live="polite"></div>
+        <p id="resultSentence" class="result-sentence">
+          Presiona "Idea ❤" para crear una combinacion inicial.
+        </p>
+
+        <div class="result-actions">
+          <button id="throwBtn" class="button primary" type="button">Idea ❤</button>
+          <button id="useComboBtn" class="button ghost" type="button" disabled>
+            Usar en idea
+          </button>
+        </div>
+      </section>
+
+      <section class="card editor" aria-labelledby="editor-titulo">
+        <h2 id="editor-titulo">Escribir idea</h2>
+        <label class="label" for="ideaInput">Escribi tu idea propia</label>
+        <textarea
+          id="ideaInput"
+          rows="3"
+          placeholder="Redacta tu idea en 2 a 6 lineas..."
+        ></textarea>
+
+        <div class="ideas-actions">
+          <button id="saveIdeaBtn" class="button secondary" type="button">Guardar</button>
+          <button id="resetInputBtn" class="button ghost" type="button">Limpiar texto</button>
+        </div>
+
+        <p id="storageStatus" class="muted status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card saved" aria-labelledby="saved-titulo">
+        <div class="ideas-head">
+          <h2 id="saved-titulo">Ideas guardadas</h2>
+          <div class="saved-actions">
+            <button id="exportIdeasBtn" class="button secondary" type="button">Guardar todas (.txt)</button>
+            <button id="clearAllBtn" class="button danger" type="button">Vaciar lista</button>
+          </div>
+        </div>
+
+        <ul id="ideasList" class="ideas-list" aria-label="Lista de ideas guardadas"></ul>
+      </section>
+    </main>
+
+    <template id="ideaTemplate">
+      <li class="idea-item">
+        <div class="idea-content">
+          <p class="idea-text"></p>
+          <small class="idea-date"></small>
+        </div>
+        <div class="idea-controls">
+          <button class="button tiny ghost" data-action="copy" type="button">Copiar</button>
+          <button class="button tiny ghost" data-action="edit" type="button">Editar</button>
+          <button class="button tiny danger" data-action="delete" type="button">Eliminar</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
